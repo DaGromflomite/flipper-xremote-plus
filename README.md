@@ -4,6 +4,10 @@ A modified version of **XRemote** — the advanced infrared remote app for Flipp
 Sandro Kalatozishvili (@kala13x) — that adds one-click access to the remotes you actually use,
 so you don't have to scroll through a huge IR library every time.
 
+> **📖 New here? Read the [How to Use guide](docs/USAGE.md)** — layout, every page's buttons, Favorites, Custom/Edit, settings and troubleshooting.
+>
+> **Can't find Saved or Settings?** The app opens straight into your last remote. Press **Back twice** to reach the main menu.
+
 ## What's new
 
 | Feature | Where | What it does |
