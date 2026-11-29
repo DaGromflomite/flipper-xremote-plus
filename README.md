@@ -18,29 +18,44 @@ Everything else (layouts, Learn, Analyzer, Edit, custom buttons, alt names) is u
 
 ### Saved data
 
-Stored in `/ext/apps_data/flipper_xremote/`:
+Stored in `/ext/apps_data/xremote_plus/`. If you used the original XRemote before, your
+settings (and any XRemote Plus pre-release favorites) are copied over automatically on first launch.
+
 
 - `favorites.txt` — one remote path per line (max 64).
 - `last_remote.cfg` — last remote path + last page.
 - `xremote.cfg` — original settings plus the new `openLast` key (older config files load fine; the key defaults to On).
 
-## Install
+## Install (no compiling needed)
 
-1. Copy `release/flipper_xremote.fap` to `/ext/apps/Infrared/` on the Flipper's SD card
-   (with qFlipper, the Flipper mobile app, or an SD card reader). It replaces the stock XRemote.
-2. Open **Apps → Infrared → XRemote**.
+Download the `.fap` for your firmware from the [latest release](https://github.com/DaGromflomite/flipper-xremote-plus/releases/latest):
 
-The prebuilt `.fap` targets **Momentum firmware mntm-012 (API 87.1)**. For other firmware, build from source:
+| Your firmware | Download |
+|---|---|
+| Momentum (release, e.g. mntm-012) | `xremote_plus-momentum.fap` |
+| Momentum (dev) | `xremote_plus-momentum-dev.fap` |
+| Unleashed (release, e.g. unlshd-095) | `xremote_plus-unleashed.fap` |
+| Unleashed (dev) | `xremote_plus-unleashed-dev.fap` |
+| Official (release, e.g. 1.5.1) | `xremote_plus-official.fap` |
+| Official (dev) | `xremote_plus-official-dev.fap` |
+
+1. Copy the file to `/ext/apps/Infrared/` on the Flipper's SD card (qFlipper, the Flipper mobile
+   app, or an SD card reader). The file name doesn't matter.
+2. Open **Apps → Infrared → XRemote Plus**.
+
+It installs next to the stock XRemote (different app ID), so you can keep or delete the original.
+If the Flipper says the app is outdated / API mismatch, grab the build for your firmware's
+channel (release vs dev), or build it yourself:
 
 ```sh
 pip install ufbt
-ufbt update --index-url=<your firmware's SDK index>   # e.g. Momentum / Unleashed / official
-ufbt                                                  # output: dist/flipper_xremote.fap
+ufbt update --index-url=<your firmware's SDK index>   # Momentum / Unleashed / official
+ufbt                                                  # output: dist/xremote_plus.fap
 ```
 
 ## Tested
 
-On real hardware (Flipper Zero, Momentum mntm-012): main menu, adding favorites through the
+On real hardware (Flipper Zero, Momentum mntm-012): first launch with and without old XRemote data, main menu, adding favorites through the
 browser, opening a favorite, closing and relaunching (opens straight into the last remote's last
 page), the Last Remote button, removing a favorite from inside a remote (list refreshes), and the
 Auto-Open Last setting on and off. `tools/flipper_rpc.py` is the small RPC script used to take
