@@ -516,11 +516,39 @@ bool xremote_app_last_available(XRemoteAppContext* ctx) {
 // XRemote gloal context shared between every child application
 //////////////////////////////////////////////////////////////////////////////
 
+/* Copy settings, favorites and last remote from the old app folder once,
+ * so nothing is lost when switching from XRemote to XRemote Plus. */
+static void xremote_app_migrate_legacy_data(void) {
+    static const char* files[] = {"xremote.cfg", "alt_names.txt", "favorites.txt", "last_remote.cfg"};
+    Storage* storage = furi_record_open(RECORD_STORAGE);
+    FuriString* src = furi_string_alloc();
+    FuriString* dst = furi_string_alloc();
+
+    for(size_t i = 0; i < COUNT_OF(files); i++) {
+        furi_string_printf(src, "%s%s", XREMOTE_LEGACY_DATA, files[i]);
+        furi_string_printf(dst, "%s%s", APP_DATA_PATH(""), files[i]);
+
+        if(storage_file_exists(storage, furi_string_get_cstr(dst))) continue;
+        if(!storage_file_exists(storage, furi_string_get_cstr(src))) continue;
+
+        FS_Error err = storage_common_copy(
+            storage, furi_string_get_cstr(src), furi_string_get_cstr(dst));
+        FURI_LOG_I(XREMOTE_APP_TAG, "migrated %s (%d)", files[i], err);
+    }
+
+    furi_string_free(src);
+    furi_string_free(dst);
+    furi_record_close(RECORD_STORAGE);
+}
+
 XRemoteAppContext* xremote_app_context_alloc(void* arg) {
     XRemoteAppContext* ctx = malloc(sizeof(XRemoteAppContext));
     ctx->app_argument = arg;
     ctx->file_path = NULL;
     ctx->fav_app = NULL;
+
+    /* Bring over data from the original XRemote app (first run only) */
+    xremote_app_migrate_legacy_data();
 
     /* Load favorites and the last used remote */
     ctx->favorites = malloc(sizeof(XRemoteFavorites));

@@ -45,6 +45,9 @@
 #define XREMOTE_FAVORITES    APP_DATA_PATH("favorites.txt")
 #define XREMOTE_FAVORITES_MAX 64
 
+/* Data folder of the original XRemote / XRemote Plus before the rename */
+#define XREMOTE_LEGACY_DATA EXT_PATH("apps_data/flipper_xremote/")
+
 #define xremote_app_assert_void(cond) \
     if(!cond) return
 #define xremote_app_assert(cond, var) \
